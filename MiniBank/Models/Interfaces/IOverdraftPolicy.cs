@@ -1,12 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace MiniBank.Models.Interfaces
+﻿namespace MiniBank.Models.Interfaces
 {
-    internal interface IOverdraftPolicy
+    public interface IOverdraftPolicy
     {
         decimal OverdraftLimit { get; }
     }

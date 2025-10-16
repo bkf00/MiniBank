@@ -169,6 +169,58 @@ namespace MiniBank.Services
                 ? $"Month-end checked {lookedAt} account(s)."
                 : "No interest-bearing accounts.");
         }
+        public void Transfer()
+        {
+            try
+            {
+                var fromId = ReadValidAccountId("From account id: ");
+                var from = GetAccountOrThrow(fromId);
+
+                var toId = ReadValidAccountId("To account id: ");
+                var to = GetAccountOrThrow(toId);
+
+                if (fromId == toId)
+                {
+                    Console.WriteLine("Source and destination must differ.");
+                    return;
+                }
+
+                Console.Write("Amount: ");
+                if (!decimal.TryParse(Console.ReadLine(), out var amount) || amount <= 0m)
+                {
+                    Console.WriteLine("Amount must be > 0.");
+                    return;
+                }
+
+                if (!from.Withdraw(amount, out var error))
+                {
+                    Console.WriteLine(error ?? "Transfer failed.");
+                    return;
+                }
+
+                to.Deposit(amount);
+                Console.WriteLine($"Transferred {amount} from #{from.Id} to #{to.Id}.");
+                Console.WriteLine($"Source BAL: {from.Balance} | Dest BAL: {to.Balance}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+        }
+
+        private int ReadValidAccountId(string prompt)
+        {
+            Console.Write(prompt);
+            if (!int.TryParse(Console.ReadLine(), out var id) || id <= 0)
+                throw new ArgumentException("Invalid id.");
+            return id;
+        }
+
+        private BankAccount GetAccountOrThrow(int id)
+        {
+            var acc = _accounts.Find(a => a.Id == id);
+            return acc ?? throw new ArgumentException("Account not found.");
+        }
     }
 
 }

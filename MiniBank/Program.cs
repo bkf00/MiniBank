@@ -15,9 +15,10 @@ class Program
             Console.WriteLine("2. Create account");
             Console.WriteLine("3. Deposit");
             Console.WriteLine("4. Withdraw");
-            Console.WriteLine("5. View statement");
-            Console.WriteLine("6. Run month-end");
-            Console.WriteLine("7. Exit");
+            Console.WriteLine("5. Transfer");
+            Console.WriteLine("6. View statement");
+            Console.WriteLine("7. Run month-end");
+            Console.WriteLine("8. Exit");
             Console.Write("Select: ");
             var input = Console.ReadLine();
 
@@ -36,12 +37,15 @@ class Program
                     registry.Withdraw();
                     break;
                 case "5":
-                    registry.ViewStatement();
+                    registry.Transfer();
                     break;
                 case "6":
-                    registry.RunMonthEnd();
+                    registry.ViewStatement();
                     break;
                 case "7":
+                    registry.RunMonthEnd();
+                    break;
+                case "8":
                     exit = true;
                     break;
                 default:

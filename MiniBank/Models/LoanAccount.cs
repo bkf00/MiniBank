@@ -8,24 +8,30 @@ namespace MiniBank.Models
         public decimal InterestRate; // Annual interest rate as a percentage
 
         // Constructor with validation
-        public LoanAccount(string id, string owner, decimal balance, decimal interestRate) 
+        public LoanAccount(int id, string owner, decimal balance) 
             : base(id, owner, balance)
         {
-            InterestRate = interestRate;
+            InterestRate = 0.01m;
+            Balance = -balance;
         }
 
         // Apply monthly interest
-        void IInterestBearing.ApplyMonthlyInterest()
+        public void ApplyMonthlyInterest()
         {
-            decimal monthlyInterest = (Balance * (InterestRate / 100)) / 12;
-            Balance += monthlyInterest;
-            AddOp($"Applied monthly interest of {monthlyInterest}, new balance is {Balance}");
+            if (Balance < 0)
+            {
+                var interest = -Balance * InterestRate;
+                Balance -= interest;
+                AddOp($"INTEREST -{interest} -> BAL {Balance}");
+            }
         }
 
         // Withdraw condition for LoanAccount
         protected override bool CanWithdraw(decimal amount, out string? error)
         {
-            throw new NotImplementedException();
+            // Borrowing increases debt; allowed with no cap in this basic version.
+            error = null;
+            return true;
         }
     }
 }

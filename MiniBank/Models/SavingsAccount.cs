@@ -8,14 +8,14 @@ namespace MiniBank.Models
         public decimal InterestRate; // Annual interest rate as a percentage
 
         // Constructor with validation
-        public SavingsAccount(string id, string owner, decimal balance, decimal interestRate)
+        public SavingsAccount(int id, string owner, decimal balance)
             : base(id, owner, balance)
         {
-            InterestRate = interestRate;
+            InterestRate = 1m;
         }
 
         // Apply monthly interest
-        void IInterestBearing.ApplyMonthlyInterest()
+        public void ApplyMonthlyInterest()
         {
             decimal monthlyInterest = (Balance * (InterestRate / 100)) / 12;
             Balance += monthlyInterest;

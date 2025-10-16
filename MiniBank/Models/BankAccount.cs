@@ -1,22 +1,17 @@
 ﻿using MiniBank.Models.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace MiniBank.Models
 {
     public abstract class BankAccount : ITransactable, IStatement
     {
-        // Common properties
-        public string Id;
+        // Common propertiescd
+        public int Id;
         public string Owner;
         public decimal Balance;
         protected readonly List<string> Operations = new();
 
         // Constructor with validation
-        protected BankAccount(string id, string owner, decimal balance)
+        protected BankAccount(int id, string owner, decimal balance)
         {
             if (string.IsNullOrWhiteSpace(owner)) throw new ArgumentException("Owner required.", nameof(owner));
             if (balance < 0) throw new ArgumentOutOfRangeException(nameof(balance));
@@ -27,7 +22,7 @@ namespace MiniBank.Models
 
             if (balance > 0m)
             {
-                ((ITransactable)this).Deposit(balance);
+                Deposit(balance);
                 AddOp($"Account opened with +{balance} -> BAL {Balance}");
             }
             else
@@ -37,7 +32,7 @@ namespace MiniBank.Models
         }
 
         // Deposit with error handling
-        void ITransactable.Deposit(decimal amount)
+        public virtual void Deposit(decimal amount)
         {
             if (amount <= 0)
             {
@@ -49,7 +44,7 @@ namespace MiniBank.Models
         }
 
         //  Withdraw with error handling
-        bool ITransactable.Withdraw(decimal amount, out string? error)
+        public virtual bool Withdraw(decimal amount, out string? error)
         {
             error = null;
             try

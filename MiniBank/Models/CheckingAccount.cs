@@ -5,14 +5,18 @@ namespace MiniBank.Models
     internal class CheckingAccount : BankAccount, IOverdraftPolicy
     {
         // Overdraft limit property
-        public decimal OverdraftLimit;
-        decimal IOverdraftPolicy.OverdraftLimit { get { return OverdraftLimit; } }
+        private decimal _overdraftLimit;
+        public decimal OverdraftLimit
+        {
+            get { return _overdraftLimit; }
+            set { _overdraftLimit = value; }
+        }
 
         // Constructor with validation
-        public CheckingAccount(string id, string owner, decimal balance, decimal overdraftLimit)
+        public CheckingAccount(int id, string owner, decimal balance)
             : base(id, owner, balance)
         {
-            OverdraftLimit = overdraftLimit;
+            OverdraftLimit = 200;
         }
 
         // Display account info
@@ -24,7 +28,15 @@ namespace MiniBank.Models
         // Withdraw with overdraft consideration
         protected override bool CanWithdraw(decimal amount, out string? error)
         {
-            throw new NotImplementedException();
+            var available = Balance + Math.Abs(OverdraftLimit); // total funds including overdraft
+            if (amount > available)
+            {
+                error = $"Overdraft limit reached ({OverdraftLimit:C}).";
+                return false;
+            }
+
+            error = null;
+            return true;
         }
     }
 }

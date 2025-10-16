@@ -2,8 +2,8 @@
 {
     public interface ITransactable
     {
-        void Deposit(decimal amount);
+        public void Deposit(decimal amount);
 
-        bool Withdraw(decimal amount, out string? error);
+        public bool Withdraw(decimal amount, out string? error);
     }
 }
